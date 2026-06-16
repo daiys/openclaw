@@ -990,6 +990,8 @@ export type PluginHookResolveExecEnvEvent = {
   sessionKey?: string;
   toolName: "exec";
   host: "gateway" | "sandbox" | "node";
+  /** Command about to execute, when available. */
+  command?: string;
 };
 
 export type PluginHookResolveExecEnvContext = PluginHookAgentContext;

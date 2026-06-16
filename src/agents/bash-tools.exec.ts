@@ -1434,6 +1434,7 @@ export function createExecTool(
         sessionKey: defaults?.sessionKey ?? context?.hookContext?.sessionKey,
         toolName: "exec",
         host,
+        command: params.command,
       },
       {
         agentId: agentId ?? context?.hookContext?.agentId,

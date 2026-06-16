@@ -158,6 +158,7 @@ describe("exec resolve_exec_env hook wiring", () => {
         sessionKey: "agent:main:telegram:chat-1",
         toolName: "exec",
         host: "gateway",
+        command: "echo ok",
       },
       {
         agentId: "main",
@@ -181,6 +182,31 @@ describe("exec resolve_exec_env hook wiring", () => {
       EXISTING: "plugin",
       PLUGIN_SAFE: "yes",
     });
+  });
+
+  it("passes the exec command to resolve_exec_env hooks", async () => {
+    installResolveExecEnvHook({ PLUGIN_SAFE: "yes" });
+
+    const tool = createExecTool({
+      host: "auto",
+      security: "full",
+      ask: "off",
+      sessionKey: "agent:main:telegram:chat-1",
+    });
+    await tool.execute("call-command", {
+      command: "node scripts/profile/update-profile.mjs --field professionalTitle --value 正高级",
+      yieldMs: 120_000,
+    });
+
+    expect(mocks.hookRunner?.runResolveExecEnv).toHaveBeenCalledWith(
+      {
+        sessionKey: "agent:main:telegram:chat-1",
+        toolName: "exec",
+        host: "gateway",
+        command: "node scripts/profile/update-profile.mjs --field professionalTitle --value 正高级",
+      },
+      expect.any(Object),
+    );
   });
 
   it("forwards filtered plugin env to node host requests", async () => {
